@@ -150,6 +150,12 @@ async function checkDuplicate(config) {
 
 async function load() {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    // No URL means the browser does not let extensions read this tab (new tab, chrome:// pages, the store).
+    if (!tab?.url) {
+        imageEl.hidden = true;
+        nameEl.textContent = msg("pageUnreadable");
+        return;
+    }
     pageUrl = sourceUrl(tab.url);
     let page;
     try {
