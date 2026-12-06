@@ -130,5 +130,26 @@
   },
   "savedNoPermission": {
     "message": "⚠️ Saved, but without access to the server nothing can be sent."
+  },
+  "checkConnection": {
+    "message": "Check connection"
+  },
+  "checking": {
+    "message": "Checking …"
+  },
+  "connectionOk": {
+    "message": "✅ Connected: Mealie $1, logged in as $2."
+  },
+  "connectionUnreachable": {
+    "message": "❌ Mealie cannot be reached ($1). Check address, port and http/https, and whether the server is on."
+  },
+  "connectionNotMealie": {
+    "message": "❌ The address answers, but not like Mealie (HTTP $1). Check the address; it is the one you open Mealie with, without /g/… at the end."
+  },
+  "connectionTokenInvalid": {
+    "message": "❌ Mealie $1 found, but the API token is wrong or expired. Create a new one in Mealie under Profile → API Tokens."
+  },
+  "connectionNoPermission": {
+    "message": "❌ Without the permission for this address the extension cannot reach Mealie."
   }
 }

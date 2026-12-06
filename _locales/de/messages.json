@@ -130,5 +130,26 @@
   },
   "savedNoPermission": {
     "message": "⚠️ Gespeichert, aber ohne Zugriff auf den Server kann nichts gesendet werden."
+  },
+  "checkConnection": {
+    "message": "Verbindung prüfen"
+  },
+  "checking": {
+    "message": "Prüfe …"
+  },
+  "connectionOk": {
+    "message": "✅ Verbunden: Mealie $1, angemeldet als $2."
+  },
+  "connectionUnreachable": {
+    "message": "❌ Mealie ist nicht erreichbar ($1). Prüfe Adresse, Port und http/https und ob der Server läuft."
+  },
+  "connectionNotMealie": {
+    "message": "❌ Die Adresse antwortet, aber nicht wie Mealie (HTTP $1). Prüfe die Adresse: Es ist die, mit der du Mealie öffnest, ohne /g/… am Ende."
+  },
+  "connectionTokenInvalid": {
+    "message": "❌ Mealie $1 gefunden, aber das API-Token ist falsch oder abgelaufen. Erstelle in Mealie unter Profil → API-Tokens ein neues."
+  },
+  "connectionNoPermission": {
+    "message": "❌ Ohne die Berechtigung für diese Adresse kann die Erweiterung Mealie nicht erreichen."
   }
 }

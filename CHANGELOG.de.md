@@ -6,6 +6,10 @@ Alle wichtigen Änderungen stehen hier. Das Format folgt [Keep a Changelog](http
 
 ## [Unreleased]
 
+### Hinzugefügt
+
+- *Verbindung prüfen* in den Einstellungen: testet Adresse und Token und sagt, was davon nicht stimmt.
+
 ## [1.0.2] - 2026-12-06
 
 ### Neu

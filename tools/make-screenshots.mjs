@@ -2,6 +2,7 @@
 // Output: docs/screenshots/{en,de}/{popup,imported,duplicate,settings,overview}.png. Usage: node tools/make-screenshots.mjs
 // The extension pages are served over a local HTTP server and the chrome.* API is replaced by a mock,
 // so no Mealie server and no installed extension are needed.
+import assert from "node:assert/strict";
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -71,7 +72,8 @@ const mock = (lang, messages, demo) => `(() => {
         url = String(url);
         if (url.includes("/organizers/categories")) return json({ items: demo.categories.map(organizer) });
         if (url.includes("/organizers/tags")) return json({ items: demo.tags.map(organizer) });
-        if (url.includes("/users/self")) return json({ groupSlug: "home" });
+        if (url.includes("/users/self")) return json({ groupSlug: "home", username: "demo" });
+        if (url.includes("/app/about")) return json({ version: "v3.31.0" });
         if (options.method === "POST") return json("curry");
         if (options.method === "PATCH") return json({});
         // Duplicate search: nothing found, unless the page was opened as popup.html?duplicate.
@@ -107,6 +109,9 @@ try {
 
         await chrome.cdp("Page.navigate", { url: `${base}/src/options.html` });
         await chrome.sleep(1000);
+        await chrome.eval(`document.getElementById("check").click()`);
+        await chrome.sleep(500);
+        assert.match(await chrome.eval(`document.getElementById("check-result").textContent`), /^✅/, "connection check");
         await shoot("settings", 460);
 
         await chrome.cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier });

@@ -1,4 +1,4 @@
-import { mealieEndpoint, originPattern, parseRules, DEFAULT_RULES } from "./recipe.js";
+import { mealieEndpoint, originPattern, parseRules, DEFAULT_RULES, checkConnection } from "./recipe.js";
 import { msg } from "./i18n.js";
 
 const urlEl = document.getElementById("url");
@@ -38,5 +38,27 @@ document.getElementById("form").addEventListener("submit", event => {
         statusEl.textContent = granted
             ? msg("saved")
             : msg("savedNoPermission");
+    });
+});
+
+// Tests the address and token in the form (not yet saved ones), with the same permission request as saving.
+const checkResult = document.getElementById("check-result");
+document.getElementById("check").addEventListener("click", () => {
+    const url = urlEl.value.trim();
+    try {
+        mealieEndpoint(url);
+    } catch {
+        checkResult.textContent = `❌ ${msg("invalidAddress")}`;
+        return;
+    }
+    checkResult.textContent = msg("checking");
+    // Before any await, like on save (user gesture).
+    chrome.permissions.request({ origins: [originPattern(url)] }).then(async granted => {
+        if (!granted) {
+            checkResult.textContent = msg("connectionNoPermission");
+            return;
+        }
+        const [key, subs] = await checkConnection(url, tokenEl.value.trim());
+        checkResult.textContent = msg(key, subs);
     });
 });

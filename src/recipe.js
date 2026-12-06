@@ -164,3 +164,22 @@ export function originPattern(baseUrl) {
     const url = new URL(baseUrl);
     return `${url.protocol}//${url.hostname}/*`;
 }
+
+// Tests address and token step by step, so the message says which part is wrong.
+// Returns [messageKey, substitutions]; keys starting with "connectionOk" mean success. fetchFn is injectable for tests.
+export async function checkConnection(baseUrl, token, fetchFn = fetch) {
+    let res;
+    try {
+        res = await fetchFn(apiUrl(baseUrl, "app/about"));
+    } catch (e) {
+        return ["connectionUnreachable", [e.message]];
+    }
+    // A wrong path often still answers 200 with Mealie's web page (HTML) instead of JSON.
+    const about = res.ok ? await res.json().catch(() => null) : null;
+    if (!about?.version) return ["connectionNotMealie", [String(res.status)]];
+    const self = await fetchFn(apiUrl(baseUrl, "users/self"), { headers: { Authorization: `Bearer ${token}` } });
+    if (self.status === 401 || self.status === 403) return ["connectionTokenInvalid", [about.version]];
+    if (!self.ok) return ["connectionNotMealie", [String(self.status)]];
+    const user = await self.json();
+    return ["connectionOk", [about.version, user.username || user.email || "?"]];
+}

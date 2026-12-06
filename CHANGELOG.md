@@ -6,6 +6,10 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Added
+
+- *Check connection* in the settings: tests address and token and says which of them is wrong.
+
 ## [1.0.2] - 2026-12-06
 
 ### Added

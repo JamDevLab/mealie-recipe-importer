@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { findRecipe, cleanRecipe, formatTime, mealieEndpoint, recipeEndpoint, originPattern, duplicateSearchEndpoint, recipePageUrl, apiUrl, recipePatch, parseRules, previewInfo, useMessages } from "../src/recipe.js";
+import { findRecipe, cleanRecipe, formatTime, mealieEndpoint, recipeEndpoint, originPattern, duplicateSearchEndpoint, recipePageUrl, apiUrl, recipePatch, parseRules, previewInfo, useMessages, checkConnection } from "../src/recipe.js";
 
 const fixture = name => readFileSync(new URL(`fixtures/${name}`, import.meta.url), "utf8");
 const messages = lang => JSON.parse(readFileSync(new URL(`../_locales/${lang}/messages.json`, import.meta.url), "utf8"));
@@ -125,4 +125,19 @@ test("locales: en and de have the same keys, and every key used in the code exis
 test("version in manifest.json and package.json match", () => {
     const read = f => JSON.parse(readFileSync(new URL(`../${f}`, import.meta.url), "utf8")).version;
     assert.equal(read("manifest.json"), read("package.json"));
+});
+
+test("checkConnection names the part that fails", async () => {
+    const json = (body, status = 200) => new Response(JSON.stringify(body), { status });
+    const mealie = token => async (url, options = {}) => {
+        if (url === "http://m:9000/api/app/about") return json({ version: "v3.31.0" });
+        if (url.startsWith("http://m:9000/g/")) return new Response("<!DOCTYPE html>", { status: 200 }); // the web app
+        if (url === "http://m:9000/api/users/self") return options.headers.Authorization === `Bearer ${token}` ? json({ username: "jam" }) : json({}, 401);
+        return json({}, 404);
+    };
+    assert.deepEqual(await checkConnection("http://m:9000", "good", mealie("good")), ["connectionOk", ["v3.31.0", "jam"]]);
+    assert.deepEqual(await checkConnection("http://m:9000", "bad", mealie("good")), ["connectionTokenInvalid", ["v3.31.0"]]);
+    assert.deepEqual(await checkConnection("http://m:9000/g/home", "good", mealie("good")), ["connectionNotMealie", ["200"]]);
+    const offline = async () => { throw new TypeError("Failed to fetch"); };
+    assert.deepEqual(await checkConnection("http://m:9000", "good", offline), ["connectionUnreachable", ["Failed to fetch"]]);
 });
