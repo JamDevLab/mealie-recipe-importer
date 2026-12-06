@@ -41,3 +41,4 @@ a { color: #e58325; }
 #recipe-meta { margin-top: 0; font-size: .9em; }
 details ul { max-height: 190px; overflow-y: auto; margin: 4px 0; padding-left: 18px; }
 summary { cursor: pointer; }
+footer { margin-top: 20px; font-size: .85em; }

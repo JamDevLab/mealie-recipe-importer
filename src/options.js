@@ -62,3 +62,9 @@ document.getElementById("check").addEventListener("click", () => {
         checkResult.textContent = msg(key, subs);
     });
 });
+
+// About line: version from the manifest, licence, copyright and a link to the source code.
+{
+    const source = Object.assign(document.createElement("a"), { href: "https://github.com/JamDevLab/mealie-recipe-importer", textContent: msg("sourceCode"), target: "_blank", rel: "noopener" });
+    document.getElementById("about").append(`${msg("extName")} ${chrome.runtime.getManifest().version} · AGPL-3.0-or-later · Copyright (C) 2026 JamDevLab · `, source);
+}

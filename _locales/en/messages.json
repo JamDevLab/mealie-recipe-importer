@@ -151,5 +151,8 @@
   },
   "connectionNoPermission": {
     "message": "❌ Without the permission for this address the extension cannot reach Mealie."
+  },
+  "sourceCode": {
+    "message": "Source code"
   }
 }

@@ -151,5 +151,8 @@
   },
   "connectionNoPermission": {
     "message": "❌ Ohne die Berechtigung für diese Adresse kann die Erweiterung Mealie nicht erreichen."
+  },
+  "sourceCode": {
+    "message": "Quellcode"
   }
 }

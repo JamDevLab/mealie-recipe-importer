@@ -7,6 +7,7 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { launch, ROOT } from "./chrome.mjs";
+const VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, "manifest.json"), "utf8")).version;
 
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml" };
 const server = http.createServer((req, res) => {
@@ -64,7 +65,7 @@ const mock = (lang, messages, demo) => `(() => {
         permissions: { contains: async () => true, request: async () => true },
         tabs: { query: async () => [{ id: 1, url: "https://recipes.example/curry" }], create: () => {} },
         scripting: { executeScript: async () => [{ result: { ld: [ld], html: "", title: "" } }] },
-        runtime: { openOptionsPage: () => {} },
+        runtime: { openOptionsPage: () => {}, getManifest: () => ({ version: ${JSON.stringify(VERSION)} }) },
     };
     const json = body => new Response(JSON.stringify(body), { headers: { "Content-Type": "application/json" } });
     const organizer = name => ({ id: name, name, slug: name.toLowerCase() });
