@@ -1,6 +1,6 @@
 # Mealie Recipe Importer
 
-Browser extension (Chrome and Firefox, Manifest V3) that reads the recipe from the open page and imports it into a self-hosted Mealie server. Profile: single-file-web, adapted for a browser extension (JamDevLab playbook, `~/workspace/01-opensource-playbook`).
+Browser extension (Chrome and Firefox, Manifest V3) that reads the recipe from the open page and imports it into a self-hosted Mealie server. Profile: browser-extension (JamDevLab playbook, `~/workspace/01-opensource-playbook`).
 
 ## Commands
 
@@ -35,7 +35,4 @@ No build step: the folder itself is the extension. The release ZIP is built in `
 
 ## Exceptions to the playbook
 
-- No profile for browser extensions yet; single-file-web is the closest. Tests import `src/recipe.js` as an ES module instead of reading a `<script id="core">` block.
-- The UI language follows the browser language (`_locales`), there is no switch inside the extension.
-- Release assets are a ZIP and a signed XPI with the version in the name (no fixed `releases/latest/download/` name).
-- `tools/chrome.mjs`, `make-icons.mjs` and `make-screenshots.mjs` are project scripts next to the template `make-social.mjs`.
+- None beyond the browser-extension profile, which grew out of this project. Immutable releases stay off: `firefox-xpi.yml` attaches the XPI to a published release later.

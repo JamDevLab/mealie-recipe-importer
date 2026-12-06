@@ -102,7 +102,7 @@ Die Icons entstehen aus `docs/icon.svg`. Die Screenshots zeigen das echte Popup 
 
 ### Release
 
-Version in `manifest.json` und `package.json` erhöhen, beide CHANGELOGs ergänzen, Tag `vX.Y.Z` setzen. Der Release-Workflow führt die Tests aus, baut die ZIP, lässt die XPI auf addons.mozilla.org signieren (ungelistet; braucht die Secrets `AMO_JWT_ISSUER` und `AMO_JWT_SECRET`) und veröffentlicht beides mit Prüfsummen.
+Version in `manifest.json` und `package.json` erhöhen, beide CHANGELOGs ergänzen, Tag `vX.Y.Z` setzen. Der Release-Workflow führt die Tests aus und veröffentlicht die ZIP sofort mit Prüfsummen. Danach reicht `firefox-xpi.yml` dieselben Dateien bei addons.mozilla.org ein (ungelistet; braucht die Secrets `AMO_JWT_ISSUER` und `AMO_JWT_SECRET`), wartet bis knapp sechs Stunden und hängt die signierte XPI an. Dauert es bei Mozilla länger, startest du ihn später erneut: Actions → Firefox XPI → Run workflow, mit dem Tag.
 
 ### Projektstruktur
 
@@ -117,7 +117,7 @@ Issues und Pull Requests sind willkommen, siehe [CONTRIBUTING.md](CONTRIBUTING.m
 
 ## KI-Unterstützung
 
-Dieses Projekt wurde mit Hilfe von KI-Werkzeugen (Claude von Anthropic) entwickelt. Der Maintainer hat die Anforderungen festgelegt, die Designentscheidungen getroffen und die Ergebnisse geprüft und getestet. Der Code ist durch automatische Tests abgedeckt, wurde aber nicht unabhängig geprüft.
+Dieses Projekt wurde mit Hilfe von KI-Werkzeugen (Claude von Anthropic) entwickelt. Der Maintainer hat die Anforderungen festgelegt, die Designentscheidungen getroffen und die Ergebnisse geprüft und getestet. Der Code ist durch automatische Tests abgedeckt (`npm test`), aber nicht unabhängig geprüft. Prüfe ihn selbst oder lass ihn prüfen, bevor du ihn mit deinem Mealie-API-Token nutzt. Fehler bitte als Issue, Sicherheitslücken privat melden (siehe [SECURITY.md](SECURITY.md)).
 
 ## Lizenz
 
