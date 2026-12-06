@@ -1,0 +1,42 @@
+import { mealieEndpoint, originPattern, parseRules, DEFAULT_RULES } from "./recipe.js";
+import { msg } from "./i18n.js";
+
+const urlEl = document.getElementById("url");
+const tokenEl = document.getElementById("token");
+const rulesEl = document.getElementById("rules");
+const statusEl = document.getElementById("status");
+
+// storage.local, not sync: the token should not travel through browser sync.
+chrome.storage.local.get(["mealieUrl", "mealieToken", "cleanupRules"]).then(({ mealieUrl, mealieToken, cleanupRules }) => {
+    urlEl.value = mealieUrl || "";
+    tokenEl.value = mealieToken || "";
+    rulesEl.value = cleanupRules ?? DEFAULT_RULES;
+});
+
+document.getElementById("reset-rules").addEventListener("click", () => {
+    rulesEl.value = DEFAULT_RULES;
+});
+
+document.getElementById("form").addEventListener("submit", event => {
+    event.preventDefault();
+    const url = urlEl.value.trim();
+    try {
+        mealieEndpoint(url);
+    } catch {
+        statusEl.textContent = `❌ ${msg("invalidAddress")}`;
+        return;
+    }
+    try {
+        parseRules(rulesEl.value);
+    } catch (e) {
+        statusEl.textContent = `❌ ${e.message}`;
+        return;
+    }
+    // permissions.request must run directly in the click handler, before any await (Firefox drops the user gesture otherwise).
+    chrome.permissions.request({ origins: [originPattern(url)] }).then(async granted => {
+        await chrome.storage.local.set({ mealieUrl: url, mealieToken: tokenEl.value.trim(), cleanupRules: rulesEl.value });
+        statusEl.textContent = granted
+            ? msg("saved")
+            : msg("savedNoPermission");
+    });
+});

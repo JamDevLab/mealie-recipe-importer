@@ -1,0 +1,21 @@
+# Changelog
+
+**English** · [Deutsch](CHANGELOG.de.md)
+
+All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [1.0.1] - 2026-12-06
+
+### Added
+
+- Import the recipe of the open page into Mealie (schema.org JSON-LD, full HTML as fallback), for Chrome and Firefox.
+- Preview with image, servings, time and the cleaned ingredients.
+- Editable ingredient cleanup rules (regular expressions) with defaults for German shops.
+- Choose Mealie categories and tags, optionally remembered.
+- Duplicate check by original URL, link to the recipe in Mealie.
+- English and German user interface.
+
+[Unreleased]: https://github.com/JamDevLab/mealie-recipe-importer/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/JamDevLab/mealie-recipe-importer/releases/tag/v1.0.1

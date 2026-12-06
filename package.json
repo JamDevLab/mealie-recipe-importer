@@ -1,0 +1,13 @@
+{
+  "name": "mealie-recipe-importer",
+  "version": "1.0.1",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "test": "node --test",
+    "icons": "node tools/make-icons.mjs",
+    "screenshots": "node tools/make-screenshots.mjs",
+    "social": "node tools/make-social.mjs"
+  }
+}

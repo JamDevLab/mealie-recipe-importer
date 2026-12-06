@@ -1,0 +1,11 @@
+{
+"@context": "https://schema.org",
+"@type": "Recipe",
+"name": "Süßer Hefeteig",
+"description": "Ein einfacher Grundteig.
+Die Zeilenumbrüche in diesem Text stehen roh im JSON-String, wie es manche Seiten ausliefern.",
+"recipeYield": "1 Blech",
+"recipeIngredient": ["Weizenmehl 500 g", "Milch 150 ml", "Zucker 80 g", "Butter 80 g", "Hefe 1 Würfel", "Ei 1", "Salz 1 Prise"],
+"recipeInstructions": [{"@type": "HowToStep", "text": "Milch erwärmen und die Hefe darin auflösen.
+Mit den übrigen Zutaten zu einem glatten Teig kneten."}]
+}

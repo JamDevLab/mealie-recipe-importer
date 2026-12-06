@@ -1,0 +1,134 @@
+{
+  "extName": {
+    "message": "Mealie Recipe Importer"
+  },
+  "extDescription": {
+    "message": "Reads the recipe from the open page in your browser and imports it into your Mealie server."
+  },
+  "popupTitle": {
+    "message": "Recipe to Mealie"
+  },
+  "searching": {
+    "message": "Looking for a recipe …"
+  },
+  "importButton": {
+    "message": "Import"
+  },
+  "importAnyway": {
+    "message": "Import anyway"
+  },
+  "settingsButton": {
+    "message": "Settings"
+  },
+  "categories": {
+    "message": "Categories"
+  },
+  "tags": {
+    "message": "Tags"
+  },
+  "rememberSelection": {
+    "message": "Remember selection"
+  },
+  "pageUnreadable": {
+    "message": "This page cannot be read."
+  },
+  "unnamedRecipe": {
+    "message": "Unnamed recipe"
+  },
+  "thisPage": {
+    "message": "This page"
+  },
+  "noRecipeData": {
+    "message": "$1: no recipe data found, Mealie will try on its own."
+  },
+  "servings": {
+    "message": "$1 servings"
+  },
+  "steps": {
+    "message": "$1 steps"
+  },
+  "ingredients": {
+    "message": "$1 ingredients"
+  },
+  "sending": {
+    "message": "Sending …"
+  },
+  "openInMealie": {
+    "message": "Open in Mealie"
+  },
+  "alreadyInMealie": {
+    "message": "⚠️ Already in Mealie"
+  },
+  "imported": {
+    "message": "✅ Imported."
+  },
+  "importedPatchFailed": {
+    "message": "⚠️ Imported, but source URL/categories/tags were not set ($1)."
+  },
+  "mealieError": {
+    "message": "Mealie responded $1: $2"
+  },
+  "mealieErrorNoRecipe": {
+    "message": "Mealie responded $1 (no recipe found on the page): $2"
+  },
+  "notConfigured": {
+    "message": "Please enter your Mealie address and token in the settings first."
+  },
+  "noHostPermission": {
+    "message": "No access to the Mealie server. Open the settings and save again."
+  },
+  "hour": {
+    "message": "$1 hour"
+  },
+  "hours": {
+    "message": "$1 hours"
+  },
+  "minute": {
+    "message": "$1 minute"
+  },
+  "minutes": {
+    "message": "$1 minutes"
+  },
+  "timesStep": {
+    "message": "Prep time: $1 - Cook time: $2 - Total time: $3"
+  },
+  "notAvailable": {
+    "message": "n/a"
+  },
+  "ruleInvalid": {
+    "message": "Rule in line $1 is invalid: $2"
+  },
+  "invalidAddress": {
+    "message": "Invalid address (only http/https)."
+  },
+  "optionsTitle": {
+    "message": "Mealie Recipe Importer settings"
+  },
+  "optionsHeading": {
+    "message": "Settings"
+  },
+  "mealieAddress": {
+    "message": "Mealie address"
+  },
+  "apiToken": {
+    "message": "API token (Mealie → Profile → API Tokens)"
+  },
+  "rulesLabel": {
+    "message": "Ingredient cleanup"
+  },
+  "rulesHelp": {
+    "message": "One rule per line: pattern => replacement. Without => the match is deleted. The pattern is a regular expression, $$1 inserts the first group. Lines starting with # are comments."
+  },
+  "resetRules": {
+    "message": "Restore default rules"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "saved": {
+    "message": "✅ Saved."
+  },
+  "savedNoPermission": {
+    "message": "⚠️ Saved, but without access to the server nothing can be sent."
+  }
+}

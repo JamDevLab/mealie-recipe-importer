@@ -1,0 +1,43 @@
+body { font-family: system-ui, sans-serif; margin: 12px; color: #222; background: #fff; }
+body.popup { width: 320px; }
+body.options { max-width: 420px; }
+[hidden] { display: none !important; } /* display:flex would otherwise beat the hidden attribute */
+h1 { font-size: 1.1em; }
+header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+header img { width: 24px; height: 24px; }
+header h1 { flex: 1; margin: 0; }
+button.icon-button { width: auto; margin: 0; padding: 2px 6px; background: none; color: inherit; font-size: 1.3em; line-height: 1; }
+.notice { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; padding: 8px 10px; border-radius: 6px; font-weight: 600; }
+.notice.warn { background: #fff3cd; color: #664d03; border: 1px solid #f0d58a; }
+.notice.ok { background: #d1f0dc; color: #0f5132; border: 1px solid #9ed8b3; }
+.notice a { color: inherit; white-space: nowrap; }
+.muted { color: #555; }
+label { display: block; margin-top: 10px; }
+input, textarea, button { font: inherit; }
+input, textarea { width: 100%; box-sizing: border-box; padding: 6px; }
+textarea { font-family: monospace; }
+button { display: block; width: 100%; margin-top: 8px; padding: 8px; border: 0; border-radius: 4px; background: #e58325; color: #fff; cursor: pointer; }
+button.secondary { background: #ddd; color: #222; }
+button:disabled { opacity: .5; cursor: default; }
+@media (prefers-color-scheme: dark) {
+    body { color: #eee; background: #222; }
+    .muted { color: #aaa; }
+    #preview-image { background: #333; }
+    button.secondary { background: #444; color: #eee; }
+    .notice.warn { background: #3d3214; color: #ffda6a; border-color: #6b5a22; }
+    .notice.ok { background: #143d26; color: #75e0a0; border-color: #24693f; }
+}
+a { color: #e58325; }
+.picker { margin: 8px 0 0; padding: 4px 8px; border: 1px solid #ccc; border-radius: 4px; }
+/* Collapsed pickers show the current choice in one line, so the popup never needs to scroll. */
+.picker summary { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.picked:not(:empty)::before { content: " · "; }
+.checklist { max-height: 120px; overflow-y: auto; }
+.checklist label, label.inline { display: flex; gap: 6px; align-items: center; margin: 2px 0; }
+.checklist input, label.inline input { width: auto; }
+/* Fixed height with a grey placeholder, so the popup does not jump when the image arrives. */
+#preview-image { display: block; width: 100%; height: 120px; object-fit: cover; border-radius: 4px; background: #eee; }
+#recipe-name { font-weight: 600; margin-bottom: 2px; }
+#recipe-meta { margin-top: 0; font-size: .9em; }
+details ul { max-height: 190px; overflow-y: auto; margin: 4px 0; padding-left: 18px; }
+summary { cursor: pointer; }

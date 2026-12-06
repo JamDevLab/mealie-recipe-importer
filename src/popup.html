@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title data-i18n="popupTitle"></title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="popup">
+    <header>
+        <img src="../icons/icon48.png" alt="">
+        <h1 data-i18n="popupTitle"></h1>
+        <button id="settings" class="icon-button">⚙</button>
+    </header>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <img id="preview-image" alt="">
+    <p id="recipe-name" class="muted" data-i18n="searching"></p>
+    <p id="recipe-meta" class="muted" hidden></p>
+    <details id="preview-ingredients" hidden>
+        <summary></summary>
+        <ul></ul>
+    </details>
+    <div id="organizers" hidden>
+        <details class="picker">
+            <summary><span data-i18n="categories"></span><span class="picked muted"></span></summary>
+            <div id="categories" class="checklist"></div>
+        </details>
+        <details class="picker">
+            <summary><span data-i18n="tags"></span><span class="picked muted"></span></summary>
+            <div id="tags" class="checklist"></div>
+        </details>
+        <label class="inline"><input id="remember" type="checkbox"> <span data-i18n="rememberSelection"></span></label>
+    </div>
+    <button id="import" disabled data-i18n="importButton"></button>
+    <p id="status" role="status"></p>
+    <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Rezepte",
+  "url": "https://shop.example/rezepte/kartoffel-moehren-curry/",
+  "mainEntity": {
+    "@type": "Recipe",
+    "name": "Kartoffel-Möhren-Curry",
+    "recipeIngredient": [
+      "600.0 g festkochende Kartoffeln",
+      "5.0 Möhren",
+      "2.0 Zwiebeln",
+      "1.0 EL Margarine",
+      "400.0 ml Gemüsebrühe",
+      "400.0 g stückige Tomaten",
+      "250.0 g Babyspinat",
+      "100.0 g Schlagsahne",
+      "2.0 TL Currypulver",
+      "Salz",
+      "Pfeffer",
+      "200.0 g Feta"
+    ],
+    "recipeYield": "4",
+    "image": [
+      "https://shop.example/images/curry-wide.jpg",
+      "https://shop.example/images/curry-square.jpg"
+    ],
+    "prepTime": "PT25M",
+    "cookTime": "PT25M",
+    "totalTime": "PT50M",
+    "recipeInstructions": [
+      {
+        "@type": "HowToStep",
+        "name": "Schritt 1",
+        "text": "Kartoffeln, Möhren und Zwiebeln schälen und in mundgerechte Stücke schneiden.",
+        "url": "https://shop.example/rezepte/kartoffel-moehren-curry/#step_1"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Schritt 2",
+        "text": "Margarine in einem großen Topf erhitzen, die Zwiebeln glasig dünsten, dann Kartoffeln und Möhren kurz mitbraten.",
+        "url": "https://shop.example/rezepte/kartoffel-moehren-curry/#step_2"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Schritt 3",
+        "text": "Brühe und Tomaten dazugeben und alles zugedeckt etwa 15 Minuten köcheln lassen.",
+        "url": "https://shop.example/rezepte/kartoffel-moehren-curry/#step_3"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Schritt 4",
+        "text": "Spinat, Sahne und Currypulver unterrühren, mit Salz und Pfeffer abschmecken und mit zerbröseltem Feta servieren.",
+        "url": "https://shop.example/rezepte/kartoffel-moehren-curry/#step_4"
+      }
+    ]
+  }
+}
