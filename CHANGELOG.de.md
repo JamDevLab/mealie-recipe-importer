@@ -6,7 +6,7 @@ Alle wichtigen Änderungen stehen hier. Das Format folgt [Keep a Changelog](http
 
 ## [Unreleased]
 
-## [1.0.1] - 2026-12-06
+## [1.0.2] - 2026-12-06
 
 ### Neu
 
@@ -17,5 +17,5 @@ Alle wichtigen Änderungen stehen hier. Das Format folgt [Keep a Changelog](http
 - Duplikat-Prüfung über die Original-URL, Link zum Rezept in Mealie.
 - Oberfläche auf Englisch und Deutsch.
 
-[Unreleased]: https://github.com/JamDevLab/mealie-recipe-importer/compare/v1.0.1...HEAD
-[1.0.1]: https://github.com/JamDevLab/mealie-recipe-importer/releases/tag/v1.0.1
+[Unreleased]: https://github.com/JamDevLab/mealie-recipe-importer/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/JamDevLab/mealie-recipe-importer/releases/tag/v1.0.2

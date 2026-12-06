@@ -11,7 +11,7 @@ npm run screenshots      # docs/screenshots/{en,de}/ with demo data
 npm run social           # regenerate docs/social-preview.png (after screenshots)
 ```
 
-No build step: the folder itself is the extension. The release ZIP and the signed XPI are built in `.github/workflows/release.yml`.
+No build step: the folder itself is the extension. The release ZIP is built in `.github/workflows/release.yml`; the signed XPI follows via `.github/workflows/firefox-xpi.yml` (also runnable by hand when Mozilla's approval took longer, uses `tools/amo.mjs`).
 
 ## Structure
 

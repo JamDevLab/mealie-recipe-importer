@@ -6,7 +6,7 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
-## [1.0.1] - 2026-12-06
+## [1.0.2] - 2026-12-06
 
 ### Added
 
@@ -17,5 +17,5 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 - Duplicate check by original URL, link to the recipe in Mealie.
 - English and German user interface.
 
-[Unreleased]: https://github.com/JamDevLab/mealie-recipe-importer/compare/v1.0.1...HEAD
-[1.0.1]: https://github.com/JamDevLab/mealie-recipe-importer/releases/tag/v1.0.1
+[Unreleased]: https://github.com/JamDevLab/mealie-recipe-importer/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/JamDevLab/mealie-recipe-importer/releases/tag/v1.0.2

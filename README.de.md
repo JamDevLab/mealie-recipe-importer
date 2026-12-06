@@ -51,7 +51,7 @@ Lade die neueste Version von der [Release-Seite](https://github.com/JamDevLab/me
 3. Mit *Hinzufügen* bestätigen.
 4. Optional: in der Symbolleiste auf das Puzzle-Symbol klicken, dann auf das Zahnrad neben *Mealie Recipe Importer* und *An Symbolleiste anheften* wählen.
 
-Mozilla hat die Datei signiert, deshalb bleibt die Erweiterung auch nach einem Neustart installiert. Für ein Update installierst du die neue `.xpi` genauso.
+Mozilla hat die Datei signiert, deshalb bleibt die Erweiterung auch nach einem Neustart installiert. Für ein Update installierst du die neue `.xpi` genauso. Bei einer neuen Version kommt die `.xpi` manchmal einige Stunden nach dem ZIP, weil sie auf Mozillas Signatur wartet.
 
 ### Chrome, Edge und Brave
 
