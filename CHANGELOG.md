@@ -6,6 +6,8 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-06
+
 ### Added
 
 - *Check connection* in the settings: tests address and token and says which of them is wrong.
@@ -21,5 +23,6 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 - Duplicate check by original URL, link to the recipe in Mealie.
 - English and German user interface.
 
-[Unreleased]: https://github.com/JamDevLab/mealie-recipe-importer/compare/v1.0.2...HEAD
+[Unreleased]: https://github.com/JamDevLab/mealie-recipe-importer/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/JamDevLab/mealie-recipe-importer/compare/v1.0.2...v1.1.0
 [1.0.2]: https://github.com/JamDevLab/mealie-recipe-importer/releases/tag/v1.0.2
