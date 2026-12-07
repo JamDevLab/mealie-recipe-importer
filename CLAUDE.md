@@ -1,6 +1,6 @@
 # Mealie Recipe Importer
 
-Browser extension (Chrome and Firefox, Manifest V3) that reads the recipe from the open page and imports it into a self-hosted Mealie server. Profile: browser-extension (JamDevLab playbook, `~/workspace/01-opensource-playbook`).
+Browser extension (Chrome and Firefox, Manifest V3) that reads the recipe from the open page and imports it into a self-hosted Mealie server.
 
 ## Commands
 
@@ -33,6 +33,3 @@ No build step: the folder itself is the extension. The release ZIP is built in `
 - Mealie API: categories are set with `recipeCategory`, tags with `tags`, both as full objects from `/api/organizers/...`. The duplicate search filters on `org_url`.
 - Do not use the Mealie logo: the name already contains "Mealie", the logo would make the extension look official.
 
-## Exceptions to the playbook
-
-- None beyond the browser-extension profile, which grew out of this project. Immutable releases stay off: `firefox-xpi.yml` attaches the XPI to a published release later.

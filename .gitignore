@@ -26,3 +26,4 @@ node_modules/
 
 # Old addon config with a token
 config.json
+CLAUDE.local.md
