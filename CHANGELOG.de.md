@@ -6,6 +6,9 @@ Alle wichtigen Änderungen stehen hier. Das Format folgt [Keep a Changelog](http
 
 ## [Unreleased]
 
+### Geändert
+
+- Die Lizenz ist jetzt Apache-2.0 (vorher AGPL-3.0-or-later). Die Beitragsvereinbarung (CLA) entfällt. Frühere Releases bleiben unter ihrer Lizenz.
 ### Hinzugefügt
 
 - Info-Zeile in den Einstellungen: Version, Lizenz, Copyright und Link zum Quellcode.

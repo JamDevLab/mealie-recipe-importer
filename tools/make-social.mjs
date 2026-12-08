@@ -14,7 +14,7 @@ const CONFIG = {
   name: 'Mealie Recipe Importer',
   tag: 'Any recipe page into Mealie',                       // same text as in the README header
   sub: [],  // the three-line name leaves no room for a subline
-  foot: ['AGPL-3.0', 'Chrome', 'Firefox'],  // shown after "Open source ·"
+  foot: ['Apache-2.0', 'Chrome', 'Firefox'],  // shown after "Open source ·"
   icon: 'docs/icon.svg',
   colors: { bg: '#0f1514', glow: '#1c332d', text: '#e6efec', accent: '#e58325', muted: '#8fa39d', frame: '#34453f' },
   // phones: 1-3 phone screenshots, centre first | watches: 1-3 round watch screenshots, centre first
