@@ -6,6 +6,13 @@ Alle wichtigen Änderungen stehen hier. Das Format folgt [Keep a Changelog](http
 
 ## [Unreleased]
 
+### Behoben
+
+- Rezepte, deren Anleitung nur aus einem Schritt oder einer `ItemList` besteht, behalten ihre Anleitung.
+- Zeiten mit Tagen, etwa `P1DT2H`, werden richtig umgerechnet.
+- Wer direkt nach dem Öffnen importiert, behält die gemerkten Kategorien und Schlagwörter.
+- Bricht die Verbindung nach dem Anlegen des Rezepts ab, verlinkt das Popup das Rezept und bietet keinen zweiten Import an.
+
 ### Geändert
 
 - Die Lizenz ist jetzt Apache-2.0 (vorher AGPL-3.0-or-later). Die Beitragsvereinbarung (CLA) entfällt. Frühere Releases bleiben unter ihrer Lizenz.

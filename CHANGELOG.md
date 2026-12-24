@@ -6,6 +6,13 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Fixed
+
+- Recipes whose instructions are a single step or an `ItemList` keep their instructions.
+- Times with days, such as `P1DT2H`, are converted correctly.
+- Importing right after opening the popup keeps the remembered categories and tags.
+- If the connection breaks after the recipe was created, the popup links to it instead of offering to import it again.
+
 ### Changed
 
 - The license is now Apache-2.0 (previously AGPL-3.0-or-later). The contributor license agreement (CLA) is dropped. Earlier releases stay under their license.
