@@ -37,6 +37,8 @@ test("formatTime", () => {
     assert.equal(formatTime("PT1H30M"), "1 Stunde 30 Minuten");
     assert.equal(formatTime("PT2H"), "2 Stunden");
     assert.equal(formatTime("PT0M"), null);
+    assert.equal(formatTime("P1DT2H"), "26 Stunden");
+    assert.equal(formatTime("P0DT0H45M"), "45 Minuten");
     assert.equal(formatTime(undefined), null);
     assert.equal(formatTime("ca. 20 Min"), "ca. 20 Min");
 });
@@ -72,6 +74,9 @@ test("parseRules: comments, delete rules, replacements, errors", () => {
 test("cleanRecipe handles string and missing instructions", () => {
     assert.equal(cleanRecipe({ recipeInstructions: "Alles mischen." }).recipeInstructions[0].text, "Alles mischen.");
     assert.deepEqual(cleanRecipe({}).recipeInstructions, []);
+    const step = { "@type": "HowToStep", text: "Mischen." };
+    assert.deepEqual(cleanRecipe({ recipeInstructions: step }).recipeInstructions, [step]);
+    assert.deepEqual(cleanRecipe({ recipeInstructions: { "@type": "ItemList", itemListElement: [step, step] } }).recipeInstructions, [step, step]);
 });
 
 test("mealieEndpoint and originPattern", () => {

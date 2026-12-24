@@ -57,6 +57,7 @@ async function showRecipeLink(config, kind, text, slug) {
 
 // Mealie's full category/tag objects by id; PATCH needs them complete, not just names.
 const organizers = new Map();
+let organizersReady; // promise; a quick click on import must not drop the remembered selection
 
 async function loadOrganizers(config) {
     const { rememberSelection, savedOrganizerIds = [] } = await chrome.storage.local.get(["rememberSelection", "savedOrganizerIds"]);
@@ -192,7 +193,8 @@ async function load() {
     } catch {
         return; // not configured yet; the import button shows the reason
     }
-    await Promise.all([checkDuplicate(config), loadOrganizers(config).catch(() => {})]);
+    organizersReady = loadOrganizers(config).catch(() => {});
+    await Promise.all([checkDuplicate(config), organizersReady]);
 }
 
 importBtn.addEventListener("click", async () => {
@@ -214,13 +216,14 @@ importBtn.addEventListener("click", async () => {
             throw new Error(msg(recipe ? "mealieError" : "mealieErrorNoRecipe", [String(res.status), text]));
         }
         const slug = await res.json();
+        await organizersReady;
         // Older Mealie versions ignore "url" in the import, so also set "orgURL" afterwards,
         // together with the chosen categories and tags.
         const patch = await fetch(recipeEndpoint(config.url, slug), {
             method: "PATCH",
             headers: config.headers,
             body: JSON.stringify(recipePatch(pageUrl, checked("categories"), checked("tags"))),
-        });
+        }).catch(e => ({ ok: false, status: e.message })); // the recipe exists: an error here must not invite a second import
         await showRecipeLink(config, patch.ok ? "ok" : "warn", patch.ok ? msg("imported") : msg("importedPatchFailed", [String(patch.status)]), slug);
         statusEl.textContent = "";
     } catch (e) {

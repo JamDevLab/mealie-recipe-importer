@@ -39,10 +39,10 @@ function walk(node) {
 // ISO 8601 duration (PT1H30M) -> readable text in the UI language; anything else is returned unchanged.
 export function formatTime(time) {
     if (!time || typeof time !== "string") return null;
-    const match = time.match(/^P(?:\d+D)?T?(?:(\d+)H)?(?:(\d+)M)?/);
-    if (!match || (!match[1] && !match[2])) return time;
-    const hours = Number(match[1] || 0);
-    const minutes = Number(match[2] || 0);
+    const match = time.match(/^P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?/);
+    if (!match || (!match[1] && !match[2] && !match[3])) return time;
+    const hours = Number(match[1] || 0) * 24 + Number(match[2] || 0);
+    const minutes = Number(match[3] || 0);
     const parts = [];
     if (hours) parts.push(t(hours === 1 ? "hour" : "hours", [String(hours)]));
     if (minutes) parts.push(t(minutes === 1 ? "minute" : "minutes", [String(minutes)]));
@@ -83,9 +83,9 @@ export function cleanRecipe(recipe, pageUrl, rules = parseRules(DEFAULT_RULES)) 
     const times = ["prepTime", "cookTime", "totalTime"].map(k => formatTime(r[k]));
     const [prep, cook, total] = times;
 
-    let steps = r.recipeInstructions;
-    if (typeof steps === "string") steps = [{ "@type": "HowToStep", text: steps }];
-    if (!Array.isArray(steps)) steps = [];
+    // schema.org allows one step or an ItemList instead of an array.
+    let steps = r.recipeInstructions?.itemListElement ?? r.recipeInstructions ?? [];
+    if (!Array.isArray(steps)) steps = [steps];
     // Step names like "Schritt 1" would end up as Mealie step titles; drop them.
     steps = steps.map(s => (typeof s === "string" ? { "@type": "HowToStep", text: s } : (({ name, ...rest }) => rest)(s)));
 
