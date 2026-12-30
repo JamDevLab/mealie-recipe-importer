@@ -6,9 +6,19 @@ Alle wichtigen Änderungen stehen hier. Das Format folgt [Keep a Changelog](http
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-30
+
+### Behoben
+
+- Rezepte, deren Anleitung nur aus einem Schritt oder einer `ItemList` besteht, behalten ihre Anleitung.
+- Zeiten mit Tagen, etwa `P1DT2H`, werden richtig umgerechnet.
+- Wer direkt nach dem Öffnen importiert, behält die gemerkten Kategorien und Schlagwörter.
+- Bricht die Verbindung nach dem Anlegen des Rezepts ab, verlinkt das Popup das Rezept und bietet keinen zweiten Import an.
+
 ### Geändert
 
 - Die Lizenz ist jetzt Apache-2.0 (vorher AGPL-3.0-or-later). Die Beitragsvereinbarung (CLA) entfällt. Frühere Releases bleiben unter ihrer Lizenz.
+
 ### Hinzugefügt
 
 - Info-Zeile in den Einstellungen: Version, Lizenz, Copyright und Link zum Quellcode.
@@ -30,6 +40,7 @@ Alle wichtigen Änderungen stehen hier. Das Format folgt [Keep a Changelog](http
 - Duplikat-Prüfung über die Original-URL, Link zum Rezept in Mealie.
 - Oberfläche auf Englisch und Deutsch.
 
-[Unreleased]: https://github.com/JamDevLab/mealie-recipe-importer/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/JamDevLab/mealie-recipe-importer/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/JamDevLab/mealie-recipe-importer/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/JamDevLab/mealie-recipe-importer/compare/v1.0.2...v1.1.0
 [1.0.2]: https://github.com/JamDevLab/mealie-recipe-importer/releases/tag/v1.0.2
